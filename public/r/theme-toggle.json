@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-toggle",
+  "dependencies": [
+    "next-themes"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/default/components/theme-toggle.tsx",
+      "content": "\"use client\"\r\n\r\nimport { useTheme } from \"next-themes\"\r\nimport { useEffect, useState } from \"react\"\r\nimport { Button } from \"@/components/ui/button\"\r\n\r\nexport function ThemeToggle() {\r\n  const [mounted, setMounted] = useState(false)\r\n  const { theme, setTheme } = useTheme()\r\n\r\n  useEffect(() => {\r\n    setMounted(true)\r\n  }, [])\r\n\r\n  if (!mounted) {\r\n    return (\r\n      <Button variant=\"outline\" size=\"icon\" className=\"w-10 h-10 rounded-lg bg-muted animate-pulse\" />\r\n    )\r\n  }\r\n\r\n  return (\r\n    <Button\r\n      variant=\"outline\"\r\n      size=\"icon\"\r\n      onClick={() => setTheme(theme === \"dark\" ? \"light\" : \"dark\")}\r\n      aria-label=\"Toggle theme\"\r\n    >\r\n      {theme === \"dark\" ? (\r\n        <svg\r\n          className=\"w-5 h-5 text-yellow-500\"\r\n          fill=\"currentColor\"\r\n          viewBox=\"0 0 20 20\"\r\n        >\r\n          <path\r\n            fillRule=\"evenodd\"\r\n            d=\"M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z\"\r\n            clipRule=\"evenodd\"\r\n          />\r\n        </svg>\r\n      ) : (\r\n        <svg\r\n          className=\"w-5 h-5 text-muted-foreground\"\r\n          fill=\"currentColor\"\r\n          viewBox=\"0 0 20 20\"\r\n        >\r\n          <path d=\"M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z\" />\r\n        </svg>\r\n      )}\r\n    </Button>\r\n  )\r\n}\r\n",
+      "type": "registry:component",
+      "target": "components/theme-toggle.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

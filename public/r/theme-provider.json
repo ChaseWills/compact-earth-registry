@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-provider",
+  "dependencies": [
+    "next-themes"
+  ],
+  "files": [
+    {
+      "path": "registry/default/components/theme-provider.tsx",
+      "content": "\"use client\"\r\n\r\nimport { ThemeProvider as NextThemesProvider } from \"next-themes\"\r\nimport type { ThemeProviderProps } from \"next-themes\"\r\n\r\nexport function ThemeProvider({ children, ...props }: ThemeProviderProps) {\r\n  return <NextThemesProvider {...props}>{children}</NextThemesProvider>\r\n}\r\n",
+      "type": "registry:component",
+      "target": "components/theme-provider.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

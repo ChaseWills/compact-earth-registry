@@ -1,0 +1,12 @@
+{
+  "name": "compact-earth-registry",
+  "version": "1.0.0",
+  "private": true,
+  "description": "shadcn/ui custom registry with compact components and warm earth-tone theme",
+  "scripts": {
+    "build": "npx shadcn@latest build"
+  },
+  "devDependencies": {
+    "shadcn": "^2.3.0"
+  }
+}

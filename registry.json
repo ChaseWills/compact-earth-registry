@@ -1,0 +1,318 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "compact-earth",
+  "homepage": "https://github.com/cawills/compact-earth-registry",
+  "items": [
+    {
+      "name": "themes/compact-earth",
+      "type": "registry:theme",
+      "cssVars": {
+        "light": {
+          "background": "40 33% 96%",
+          "foreground": "25 20% 20%",
+          "card": "40 30% 98%",
+          "card-foreground": "25 20% 20%",
+          "popover": "40 30% 99%",
+          "popover-foreground": "25 20% 20%",
+          "primary": "25 55% 35%",
+          "primary-foreground": "40 30% 98%",
+          "secondary": "35 25% 91%",
+          "secondary-foreground": "25 20% 25%",
+          "muted": "35 20% 92%",
+          "muted-foreground": "25 15% 45%",
+          "accent": "35 30% 88%",
+          "accent-foreground": "25 20% 20%",
+          "destructive": "0 65% 45%",
+          "destructive-foreground": "40 30% 98%",
+          "border": "30 20% 85%",
+          "input": "30 20% 88%",
+          "ring": "25 55% 35%",
+          "radius": "0.5rem",
+          "chart-1": "25 55% 40%",
+          "chart-2": "145 35% 42%",
+          "chart-3": "35 70% 50%",
+          "chart-4": "200 35% 45%",
+          "chart-5": "10 50% 50%"
+        },
+        "dark": {
+          "background": "25 20% 6%",
+          "foreground": "35 20% 88%",
+          "card": "25 18% 8%",
+          "card-foreground": "35 20% 88%",
+          "popover": "25 18% 10%",
+          "popover-foreground": "35 20% 88%",
+          "primary": "35 45% 50%",
+          "primary-foreground": "25 20% 6%",
+          "secondary": "25 15% 12%",
+          "secondary-foreground": "35 20% 85%",
+          "muted": "25 15% 12%",
+          "muted-foreground": "30 12% 50%",
+          "accent": "30 15% 15%",
+          "accent-foreground": "35 20% 88%",
+          "destructive": "0 50% 45%",
+          "destructive-foreground": "35 20% 95%",
+          "border": "25 15% 15%",
+          "input": "25 15% 12%",
+          "ring": "35 45% 50%",
+          "chart-1": "35 50% 50%",
+          "chart-2": "145 25% 45%",
+          "chart-3": "30 60% 50%",
+          "chart-4": "190 25% 45%",
+          "chart-5": "10 40% 50%"
+        }
+      },
+      "css": {
+        "*": "border-color: hsl(var(--border));",
+        "body": "background-color: hsl(var(--background)); color: hsl(var(--foreground)); font-feature-settings: \"rlig\" 1, \"calt\" 1;",
+        "::-webkit-scrollbar": "width: 8px; height: 8px;",
+        "::-webkit-scrollbar-track": "background: hsl(var(--muted)); border-radius: 4px;",
+        "::-webkit-scrollbar-thumb": "background: hsl(var(--muted-foreground) / 0.5); border-radius: 4px;",
+        "::-webkit-scrollbar-thumb:hover": "background: hsl(var(--muted-foreground) / 0.7);",
+        "@keyframes value-pulse": "0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); }",
+        "@keyframes subtle-glow": "0%, 100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 8px 2px hsl(35 45% 50% / 0.3); }",
+        "@keyframes card-enter": "from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); }",
+        "@keyframes document-fade": "from { opacity: 0.8; } to { opacity: 1; }"
+      }
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "dependencies": ["clsx", "tailwind-merge"],
+      "files": [
+        {
+          "path": "registry/default/lib/utils.ts",
+          "type": "registry:lib",
+          "target": "lib/utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/default/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/default/ui/card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/default/ui/input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "dependencies": ["@radix-ui/react-select", "lucide-react"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/default/ui/select.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "dependencies": ["@radix-ui/react-dialog", "lucide-react"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/default/ui/dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "dependencies": ["@radix-ui/react-tabs"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/default/ui/tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/default/ui/table.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/default/ui/badge.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/badge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "dependencies": ["@radix-ui/react-tooltip"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/default/ui/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "dependencies": ["@radix-ui/react-popover"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/default/ui/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "dependencies": ["@radix-ui/react-collapsible"],
+      "files": [
+        {
+          "path": "registry/default/ui/collapsible.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/collapsible.tsx"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "dependencies": ["@radix-ui/react-label"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/default/ui/label.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/label.tsx"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "dependencies": ["@radix-ui/react-separator"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/default/ui/separator.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/separator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/default/ui/textarea.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "dependencies": ["vaul"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/default/ui/drawer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["utils", "button"],
+      "files": [
+        {
+          "path": "registry/default/ui/pagination.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-provider",
+      "type": "registry:component",
+      "dependencies": ["next-themes"],
+      "files": [
+        {
+          "path": "registry/default/components/theme-provider.tsx",
+          "type": "registry:component",
+          "target": "components/theme-provider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:component",
+      "dependencies": ["next-themes"],
+      "registryDependencies": ["button"],
+      "files": [
+        {
+          "path": "registry/default/components/theme-toggle.tsx",
+          "type": "registry:component",
+          "target": "components/theme-toggle.tsx"
+        }
+      ]
+    }
+  ]
+}
